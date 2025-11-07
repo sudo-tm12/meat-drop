@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meat Drop | Premium Butchery Marketplace</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+        
+        * {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, #1e293b 0%, #334155 50%, #475569 100%);
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.8s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .stagger-1 { animation-delay: 0.1s; }
+        .stagger-2 { animation-delay: 0.2s; }
+        .stagger-3 { animation-delay: 0.3s; }
+        .stagger-4 { animation-delay: 0.4s; }
+        
+        .hover-lift {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .hover-lift:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .btn-shimmer {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-shimmer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+        
+        .btn-shimmer:hover::before {
+            left: 100%;
+        }
+        
+        .pulse-slow {
+            animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .float {
+            animation: float 3s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="bg-white text-slate-900">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 bg-white/80 backdrop-blur-md border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <div class="w-10 h-10 bg-gradient-to-br from-red-600 to-red-700 rounded-xl flex items-center justify-center">
+                        <span class="text-white font-bold text-xl">🥩</span>
+                    </div>
+                    <span class="text-2xl font-bold text-slate-900">Meat Drop</span>
+                </div>
+                
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#how-it-works" class="text-slate-600 hover:text-slate-900 transition">How It Works</a>
+                    <a href="#features" class="text-slate-600 hover:text-slate-900 transition">Features</a>
+                    <a href="#butcheries" class="text-slate-600 hover:text-slate-900 transition">Butcheries</a>
+                    <button class="px-6 py-2 bg-red-600 text-white rounded-full hover:bg-red-700 transition font-semibold">
+                        Order Now
+                    </button>
+                </div>
+                
+                <button class="md:hidden p-2">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-gradient pt-32 pb-20 px-6 relative overflow-hidden">
+        <!-- Animated Background Elements -->
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute top-20 left-10 w-72 h-72 bg-white rounded-full blur-3xl"></div>
+            <div class="absolute bottom-20 right-10 w-96 h-96 bg-red-400 rounded-full blur-3xl"></div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto relative z-10">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="text-white fade-in">
+                    <div class="inline-block px-4 py-2 bg-white/10 backdrop-blur-md rounded-full text-sm font-semibold mb-6 stagger-1 fade-in">
+                        🇿🇦 South Africa's Premium Butchery Marketplace
+                    </div>
+                    
+                    <h1 class="text-5xl md:text-7xl font-black mb-6 leading-tight stagger-2 fade-in">
+                        Cut to<br/>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-red-400 to-orange-400">
+                            Perfection
+                        </span>
+                    </h1>
+                    
+                    <p class="text-xl text-slate-300 mb-8 leading-relaxed stagger-3 fade-in">
+                        Order premium meat from local butcheries with precision cuts, custom thickness, and guaranteed cold-chain delivery to your door.
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row gap-4 stagger-4 fade-in">
+                        <button class="btn-shimmer px-8 py-4 bg-red-600 text-white rounded-full hover:bg-red-700 transition font-bold text-lg shadow-2xl">
+                            Start Ordering
+                        </button>
+                        <button class="px-8 py-4 glass-effect text-white rounded-full hover:bg-white/20 transition font-semibold">
+                            Watch Demo
+                        </button>
+                    </div>
+                    
+                    <div class="flex items-center gap-8 mt-12">
+                        <div>
+                            <div class="text-3xl font-bold">15+</div>
+                            <div class="text-sm text-slate-400">Partner Butcheries</div>
+                        </div>
+                        <div class="w-px h-12 bg-white/20"></div>
+                        <div>
+                            <div class="text-3xl font-bold">10k+</div>
+                            <div class="text-sm text-slate-400">Happy Customers</div>
+                        </div>
+                        <div class="w-px h-12 bg-white/20"></div>
+                        <div>
+                            <div class="text-3xl font-bold">4.9★</div>
+                            <div class="text-sm text-slate-400">Average Rating</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative float">
+                    <div class="absolute inset-0 bg-gradient-to-br from-red-500/20 to-orange-500/20 rounded-3xl blur-3xl"></div>
+                    <div class="relative bg-white rounded-3xl shadow-2xl p-8">
+                        <div class="bg-gradient-to-br from-red-50 to-orange-50 rounded-2xl p-6">
+                            <div class="text-center mb-4">
+                                <div class="inline-block px-4 py-2 bg-red-600 text-white rounded-full text-sm font-semibold mb-3">
+                                    Virtual Blockman
+                                </div>
+                                <div class="text-2xl font-bold text-slate-900">Customize Your Cut</div>
+                            </div>
+                            
+                            <div class="bg-white rounded-xl p-6 shadow-lg mb-4">
+                                <div class="flex items-center justify-between mb-4">
+                                    <span class="text-slate-700 font-semibold">Weight</span>
+                                    <span class="text-2xl font-bold text-red-600">500g</span>
+                                </div>
+                                <input type="range" min="200" max="2000" value="500" class="w-full h-2 bg-slate-200 rounded-full appearance-none cursor-pointer" style="background: linear-gradient(to right, #dc2626 0%, #dc2626 30%, #e2e8f0 30%, #e2e8f0 100%);">
+                            </div>
+                            
+                            <div class="bg-white rounded-xl p-6 shadow-lg mb-4">
+                                <div class="flex items-center justify-between mb-4">
+                                    <span class="text-slate-700 font-semibold">Thickness</span>
+                                    <span class="text-2xl font-bold text-red-600">25mm</span>
+                                </div>
+                                <input type="range" min="10" max="50" value="25" class="w-full h-2 bg-slate-200 rounded-full appearance-none cursor-pointer" style="background: linear-gradient(to right, #dc2626 0%, #dc2626 37%, #e2e8f0 37%, #e2e8f0 100%);">
+                                <div class="mt-2 text-xs text-green-600 font-semibold">✓ Perfect for Braai</div>
+                            </div>
+                            
+                            <div class="bg-gradient-to-br from-slate-50 to-slate-100 rounded-xl p-4 border-2 border-slate-200">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-slate-700 font-semibold">Estimated Total</span>
+                                    <span class="text-3xl font-bold text-red-600">R92.50</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="py-20 px-6 bg-slate-50">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <div class="inline-block px-4 py-2 bg-red-100 text-red-600 rounded-full text-sm font-semibold mb-4">
+                    Simple Process
+                </div>
+                <h2 class="text-4xl md:text-5xl font-bold text-slate-900 mb-4">How Meat Drop Works</h2>
+                <p class="text-xl text-slate-600 max-w-2xl mx-auto">
+                    From selection to delivery, we've made ordering premium meat effortless
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="bg-white rounded-2xl p-8 hover-lift border border-slate-200">
+                    <div class="w-16 h-16 bg-gradient-to-br from-red-500 to-red-600 rounded-2xl flex items-center justify-center text-white text-2xl font-bold mb-6">
+                        1
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Choose Your Butchery</h3>
+                    <p class="text-slate-600">
+                        Browse local butcheries near you with ratings, reviews, and distance info.
+                    </p>
+                </div>
+                
+                <div class="bg-white rounded-2xl p-8 hover-lift border border-slate-200">
+                    <div class="w-16 h-16 bg-gradient-to-br from-orange-500 to-orange-600 rounded-2xl flex items-center justify-center text-white text-2xl font-bold mb-6">
+                        2
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Customize Your Cut</h3>
+                    <p class="text-slate-600">
+                        Use our Virtual Blockman to specify exact weight, thickness, and packaging.
+                    </p>
+                </div>
+                
+                <div class="bg-white rounded-2xl p-8 hover-lift border border-slate-200">
+                    <div class="w-16 h-16 bg-gradient-to-br from-blue-500 to-blue-600 rounded-2xl flex items-center justify-center text-white text-2xl font-bold mb-6">
+                        3
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Secure Checkout</h3>
+                    <p class="text-slate-600">
+                        Pay securely with multiple options. Get real-time updates on your order.
+                    </p>
+                </div>
+                
+                <div class="bg-white rounded-2xl p-8 hover-lift border border-slate-200">
+                    <div class="w-16 h-16 bg-gradient-to-br from-green-500 to-green-600 rounded-2xl flex items-center justify-center text-white text-2xl font-bold mb-6">
+                        4
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Cold-Chain Delivery</h3>
+                    <p class="text-slate-600">
+                        Premium cold-chain packaging ensures your meat arrives fresh and safe.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="py-20 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <div class="inline-block px-4 py-2 bg-red-100 text-red-600 rounded-full text-sm font-semibold mb-4">
+                    Why Choose Us
+                </div>
+                <h2 class="text-4xl md:text-5xl font-bold text-slate-900 mb-4">Premium Features</h2>
+                <p class="text-xl text-slate-600 max-w-2xl mx-auto">
+                    Everything you need for the perfect meat shopping experience
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-gradient-to-br from-red-50 to-orange-50 rounded-2xl p-8 border-2 border-red-100 hover-lift">
+                    <div class="text-5xl mb-4">🔪</div>
+                    <h3 class="text-2xl font-bold text-slate-900 mb-3">Custom Cuts</h3>
+                    <p class="text-slate-600 leading-relaxed">
+                        Specify exact weight and thickness. Perfect for braai, stews, or any recipe.
+                    </p>
+                </div>
+                
+                <div class="bg-gradient-to-br from-blue-50 to-cyan-50 rounded-2xl p-8 border-2 border-blue-100 hover-lift">
+                    <div class="text-5xl mb-4">❄️</div>
+                    <h3 class="text-2xl font-bold text-slate-900 mb-3">Cold-Chain Guarantee</h3>
+                    <p class="text-slate-600 leading-relaxed">
+                        Insulated packaging with ice packs. Temperature monitored from butchery to door.
+                    </p>
+                </div>
+                
+                <div class="bg-gradient-to-br from-green-50 to-emerald-50 rounded-2xl p-8 border-2 border-green-100 hover-lift">
+                    <div class="text-5xl mb-4">⭐</div>
+                    <h3 class="text-2xl font-bold text-slate-900 mb-3">Trusted Butcheries</h3>
+                    <p class="text-slate-600 leading-relaxed">
+                        Verified local butchers with ratings and reviews. Quality you can trust.
+                    </p>
+                </div>
+                
+                <div class="bg-gradient-to-br from-purple-50 to-pink-50 rounded-2xl p-8 border-2 border-purple-100 hover-lift">
+                    <div class="text-5xl mb-4">💳</div>
+                    <h3 class="text-2xl font-bold text-slate-900 mb-3">Fair Pricing</h3>
+                    <p class="text-slate-600 leading-relaxed">
+                        Pay for actual weight. If your cut is lighter, we refund the difference.
+                    </p>
+                </div>
+                
+                <div class="bg-gradient-to-br from-yellow-50 to-amber-50 rounded-2xl p-8 border-2 border-yellow-100 hover-lift">
+                    <div class="text-5xl mb-4">📍</div>
+                    <h3 class="text-2xl font-bold text-slate-900 mb-3">Local & Fresh</h3>
+                    <p class="text-slate-600 leading-relaxed">
+                        Support local butcheries in your area. Same-day or next-day delivery.
+                    </p>
+                </div>
+                
+                <div class="bg-gradient-to-br from-slate-50 to-gray-50 rounded-2xl p-8 border-2 border-slate-100 hover-lift">
+                    <div class="text-5xl mb-4">📦</div>
+                    <h3 class="text-2xl font-bold text-slate-900 mb-3">Vacuum Sealing</h3>
+                    <p class="text-slate-600 leading-relaxed">
+                        Optional vacuum sealing extends freshness by 5-7 days for just R12.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Proof -->
+    <section class="py-20 px-6 bg-slate-900">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-white mb-4">Loved by South Africans</h2>
+                <p class="text-xl text-slate-400">
+                    Join thousands of happy customers
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white/5 backdrop-blur-sm rounded-2xl p-8 border border-white/10">
+                    <div class="flex items-center gap-1 text-yellow-400 mb-4">
+                        <span>★★★★★</span>
+                    </div>
+                    <p class="text-white text-lg mb-4 leading-relaxed">
+                        "The Virtual Blockman is a game-changer! Finally, I can get my steaks cut exactly how I want them for the braai."
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 bg-gradient-to-br from-red-500 to-orange-500 rounded-full"></div>
+                        <div>
+                            <div class="font-semibold text-white">Thabo M.</div>
+                            <div class="text-sm text-slate-400">Johannesburg</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white/5 backdrop-blur-sm rounded-2xl p-8 border border-white/10">
+                    <div class="flex items-center gap-1 text-yellow-400 mb-4">
+                        <span>★★★★★</span>
+                    </div>
+                    <p class="text-white text-lg mb-4 leading-relaxed">
+                        "Quality meat from my local butchery delivered cold. The vacuum sealing option keeps it fresh all week!"
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-full"></div>
+                        <div>
+                            <div class="font-semibold text-white">Sarah P.</div>
+                            <div class="text-sm text-slate-400">Cape Town</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white/5 backdrop-blur-sm rounded-2xl p-8 border border-white/10">
+                    <div class="flex items-center gap-1 text-yellow-400 mb-4">
+                        <span>★★★★★</span>
+                    </div>
+                    <p class="text-white text-lg mb-4 leading-relaxed">
+                        "Supporting local butcheries while getting convenience? This is exactly what SA needs. Top service!"
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 bg-gradient-to-br from-green-500 to-emerald-500 rounded-full"></div>
+                        <div>
+                            <div class="font-semibold text-white">Johan v.d. M.</div>
+                            <div class="text-sm text-slate-400">Pretoria</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 px-6 bg-gradient-to-br from-red-600 to-orange-600">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-4xl md:text-6xl font-bold text-white mb-6">
+                Ready to Order Premium Meat?
+            </h2>
+            <p class="text-xl text-red-100 mb-8">
+                Join thousands of South Africans enjoying butchery-quality meat at home
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button class="btn-shimmer px-10 py-5 bg-white text-red-600 rounded-full hover:bg-slate-100 transition font-bold text-lg shadow-2xl">
+                    Start Shopping
+                </button>
+                <button class="px-10 py-5 glass-effect text-white rounded-full hover:bg-white/20 transition font-semibold text-lg">
+                    Become a Partner Butchery
+                </button>
+            </div>
+            
+            <div class="mt-12 flex items-center justify-center gap-6 text-white/80 text-sm">
+                <span>✓ No subscription fees</span>
+                <span>•</span>
+                <span>✓ Same/next-day delivery</span>
+                <span>•</span>
+                <span>✓ 100% fresh guarantee</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-white py-12 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="w-10 h-10 bg-gradient-to-br from-red-600 to-red-700 rounded-xl flex items-center justify-center">
+                            <span class="text-white font-bold text-xl">🥩</span>
+                        </div>
+                        <span class="text-xl font-bold">Meat Drop</span>
+                    </div>
+                    <p class="text-slate-400 text-sm">
+                        South Africa's premium butchery marketplace. Quality meat, delivered cold.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Company</h4>
+                    <ul class="space-y-2 text-sm text-slate-400">
+                        <li><a href="#" class="hover:text-white transition">About Us</a></li>
+                        <li><a href="#" class="hover:text-white transition">Careers</a></li>
+                        <li><a href="#" class="hover:text-white transition">Press</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Support</h4>
+                    <ul class="space-y-2 text-sm text-slate-400">
+                        <li><a href="#" class="hover:text-white transition">Help Center</a></li>
+                        <li><a href="#" class="hover:text-white transition">Contact Us</a></li>
+                        <li><a href="#" class="hover:text-white transition">Delivery Info</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">For Butcheries</h4>
+                    <ul class="space-y-2 text-sm text-slate-400">
+                        <li><a href="#" class="hover:text-white transition">Partner Portal</a></li>
+                        <li><a href="#" class="hover:text-white transition">Join Us</a></li>
+                        <li><a href="#" class="hover:text-white transition">Resources</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-slate-400">
+                <p>&copy; 2025 Meat Drop. All rights reserved.</p>
+                <div class="flex gap-6">
+                    <a href="#" class="hover:text-white transition">Privacy Policy</a>
+                    <a href="#" class="hover:text-white transition">Terms of Service</a>
+                    <a href="#" class="hover:text-white transition">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
